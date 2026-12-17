@@ -142,4 +142,5 @@ def main():
 
 
 if __name__ == "__main__":
+    send_discord("🧪 TEST ALERT: Avengers: Doomsday ticket monitor Discord connection is working!")
     main()
