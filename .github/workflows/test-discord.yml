@@ -1,0 +1,16 @@
+name: Test Discord Webhook
+
+on:
+  workflow_dispatch:
+
+jobs:
+  send-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Send test message
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+        run: |
+          curl -fsS -H "Content-Type: application/json" \
+            -d '{"content":"TEST ALERT: Avengers Doomsday monitor Discord connection is working!"}' \
+            "$DISCORD_WEBHOOK_URL"
